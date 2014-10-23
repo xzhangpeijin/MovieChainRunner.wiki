@@ -22,7 +22,10 @@ We perform forward bfs and backwards bfs on every node in the reduced graph, and
 
 ###Path finding strategies
 
-####Intelligent walking
+####Naive Random Walks
+With naive random walks, we simply start at a random node, and at each step pick a random valid node to move to. Although we may eventually hit a long path there are way too many short paths in the graph. Average path lengths with naive walks tend to be ~40.
 
-Note that when walking, we can see what our in and out vertices are. Consider the nodes reachable from each in and out vertex. If the size of that set plus our currently visited path is not larger than our target path length, then we can see that visiting that vertex would make it impossible to get a path that long anyways. Thus we can eliminate all such vertices at once, so we don’t accidentally say walk 40 nodes in from that vertex and get stuck. Since the reachability set can change depending on which vertices we've already visited, we need to recalculate reachability at every walk step.
+####Intelligent Walking
+
+Note that when walking, we can see what our in and out vertices are. Consider the nodes reachable from each in and out vertex. If the size of that set plus our currently visited path is not larger than our target path length, then we can see that visiting that vertex would make it impossible to get a path that long anyways. Thus we can eliminate all such vertices at once, so we don’t accidentally say walk 50 nodes in from that vertex and get stuck. Since the reachability set can change depending on which vertices we've already visited, we need to recalculate reachability at every walk step.
 
