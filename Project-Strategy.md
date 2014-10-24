@@ -27,5 +27,5 @@ With naive random walks, we simply start at a random node, and at each step pick
 
 ####Intelligent Walking
 
-Note that when walking, we can see what our in and out vertices are. Consider the nodes reachable from each in and out vertex. If the size of that set plus our currently visited path is not larger than our target path length, then we can see that visiting that vertex would make it impossible to get a path that long. Since the reachability set can change depending on which vertices we've already visited, accurately doing this walking requires recalculating the reachability sets after every step.
+Note that when walking, we can see what our in and out vertices are. Consider the nodes reachable from each in and out vertex. If the size of that set plus our currently visited path is not larger than our target path length, then we can see that visiting that vertex would make it impossible to get a path that long. Since the reachability set can change depending on which vertices we've already visited, accurately doing this walking requires recalculating the reachability sets after every step. Intelligent walking heuristics found longest paths of up to 266.
 
