@@ -21,3 +21,5 @@ Deterministic walking was done by starting at every vertex and walking in the sa
 ####Further improvements
 
 We explored the reachability set of every node in our reduced graph and found that a large majority of them we either around 1650 or 3240. We found that the majority of these reachability sets have a large overlap and a small number of nodes which differ between the two. This led us to the hypothesis that the graph structure is a single large strongly connected component with several smaller graph structures branching off from this main component. Thus we expect that longest paths will have the majority of their vertices within this connected component structure, and additional lengths can be found by searching outwards from this component into the remainder of the reduced graph.
+
+Thus, our strategy was to take the intersection of all of these reachability sets and search on those. Then, take the paths found by our searches and expand outwards into the reduced graph to complete our path finding.
