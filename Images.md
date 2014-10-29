@@ -19,3 +19,10 @@ Largest connected component of size 4266
 Largest connected component after graph reduction to size 3240
 
 ![](https://github.com/xzhangpeijin/MovieChainRunner/blob/master/images/ReducedGraph.png)
+
+
+####Strongly Connected Component
+
+Component in the reduced graph where all nodes are strongly connected (in cycles)
+
+![](https://github.com/xzhangpeijin/MovieChainRunner/blob/master/images/CompleteComponent.png)
