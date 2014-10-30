@@ -23,9 +23,13 @@ We perform forward bfs and backwards bfs on every node in the reduced graph, and
 ###Path finding strategies
 
 ####Naive Random Walks
+
 With naive random walks, we simply start at a random node, and at each step pick a random valid node to move to. Although we may eventually hit a long path, there are way too many short paths in the graph which makes the chances of hitting a long path very slim. Average path lengths with naive walks tend to be ~40.
 
 ####Intelligent Walking
 
-Note that when walking, we can see what our in and out vertices are. Consider the nodes reachable from each in and out vertex. If the size of that set plus our currently visited path is not larger than our target path length, then we can see that visiting that vertex would make it impossible to get a path that long. Since the reachability set can change depending on which vertices we've already visited, accurately doing this walking requires recalculating the reachability sets after every step. Intelligent walking heuristics found longest paths of up to 266.
+Note that when walking, we can see what our in and out vertices are. Consider the nodes reachable from each in and out vertex. If the size of that set plus our currently visited path is not larger than our target path length, then we can see that visiting that vertex would make it impossible to get a path that long. Since the reachability set can change depending on which vertices we've already visited, accurately doing this walking requires recalculating the reachability sets after every step. Intelligent walking heuristics found longest paths of up to around 280.
 
+####Component Extension
+
+We reduce the reduced graph to its center strongly connected component of 642 and performed new "extension" walks by finding long paths within the connected component and extending this path into the reduced graph. We use this method for path finding since we predict that the size 3240 graph is not fully connected, some nodes are unable to reach other nodes. However all nodes are able to reach within this 642 size component so if we find a "center" path and search outwards we should get better results. Performing these walks gives us longest paths of around 310.
